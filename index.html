@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank of America corporation</title>
+    <meta property="og:title" content="Bank of America corporation">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Bank of America corporation">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 42%, #f8fafc 100%);
+            color: #0f172a;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .portal-card {
+            background: #ffffff;
+            border: 1px solid #d1fae5;
+            box-shadow: 0 18px 40px -16px rgba(5, 150, 105, 0.16);
+        }
+        .portal-input {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .portal-input:focus {
+            background: #ffffff;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+            outline: none;
+        }
+        .logo-ring {
+            background: linear-gradient(135deg, #059669, #34d399);
+            padding: 3px;
+            box-shadow: 0 12px 26px -8px rgba(5, 150, 105, 0.35);
+        }
+        .fade-enter {
+            animation: fadeEnter 0.22s ease-out forwards;
+        }
+        @keyframes fadeEnter {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #6ee7b7; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+    </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-emerald-600 selection:text-white">
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-sm pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow flex flex-col items-center justify-center px-4 py-8 w-full max-w-4xl mx-auto">
+
+        <!-- =========================================================
+             1. MINIMALIST HOME SCREEN (GREEN & WHITE)
+        ========================================================== -->
+        <section id="view-home" class="w-full max-w-sm fade-enter flex flex-col items-center">
+            <!-- Top Circular Logo Photo -->
+            <div class="logo-ring rounded-full w-28 h-28 sm:w-32 sm:h-32 mb-4 overflow-hidden">
+                <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                    <img id="home-logo-img" src="" alt="Logo" class="w-full h-full object-cover hidden">
+                    <div id="home-logo-placeholder" class="text-emerald-600 flex items-center justify-center">
+                        <i class="fa-solid fa-circle-user text-5xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saved Name Below Logo -->
+            <h1 id="home-brand-name" class="text-2xl font-bold text-slate-900 tracking-tight text-center mb-7 break-words">Bank of America corporation</h1>
+
+            <!-- Clean Login Card -->
+            <form id="user-login-form" onsubmit="handleUserLogin(event)" class="portal-card rounded-3xl p-6 w-full space-y-4">
+                <div>
+                    <input type="text" id="login-username" required autocomplete="off" placeholder="Username"
+                        class="portal-input w-full rounded-2xl px-4 py-3.5 text-sm">
+                </div>
+
+                <div class="relative">
+                    <input type="password" id="login-password" required placeholder="Password"
+                        class="portal-input w-full rounded-2xl px-4 py-3.5 pr-11 text-sm">
+                    <button type="button" onclick="toggleInputVisibility('login-password', this)" aria-label="Toggle password visibility"
+                        class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-emerald-600">
+                        <i class="fa-solid fa-eye text-xs"></i>
+                    </button>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold py-3.5 rounded-2xl text-sm shadow-lg shadow-emerald-600/25 transition">
+                    Login
+                </button>
+            </form>
+        </section>
+
+        <!-- =========================================================
+             2. VISITOR / CLIENT PAGE VIEW (STRICTLY READ-ONLY)
+        ========================================================== -->
+        <section id="view-client-page" class="hidden w-full max-w-xl fade-enter">
+            <div class="portal-card rounded-3xl overflow-hidden">
+                <!-- Header Bar -->
+                <div class="px-5 py-4 border-b border-emerald-100 flex items-center justify-between bg-emerald-50/70">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-full logo-ring overflow-hidden flex-shrink-0">
+                            <img id="client-top-logo" src="" alt="Logo" class="w-full h-full object-cover rounded-full hidden">
+                            <div id="client-top-placeholder" class="w-full h-full bg-white rounded-full flex items-center justify-center text-emerald-600">
+                                <i class="fa-solid fa-circle-user text-sm"></i>
+                            </div>
+                        </div>
+                        <span id="client-top-name" class="font-bold text-sm text-slate-900 truncate">Bank of America corporation</span>
+                    </div>
+                    <button type="button" onclick="logoutClientPage()"
+                        class="bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 px-4 py-2 rounded-xl text-xs font-semibold transition shadow-sm flex-shrink-0">
+                        Logout
+                    </button>
+                </div>
+
+                <!-- Dynamic Visitor Content -->
+                <div id="client-dynamic-body" class="p-5 sm:p-6 space-y-5 bg-white"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. OWNER DASHBOARD (PROTECTED BY OWNER PASSWORD)
+        ========================================================== -->
+        <section id="view-owner-panel" class="hidden w-full fade-enter space-y-6">
+            <!-- Top Owner Bar -->
+            <div class="portal-card rounded-3xl p-5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Owner Panel</h2>
+                        <p id="storage-count-label" class="text-xs text-slate-500">0 Pages Created</p>
+                    </div>
+                </div>
+                <button type="button" onclick="exitOwnerMode()"
+                    class="bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 px-4 py-2 rounded-xl text-xs font-semibold transition">
+                    Exit Owner
+                </button>
+            </div>
+
+            <!-- 1. Change Home Logo & 2. Change Home Name -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- 1. Change Home Logo -->
+                <div class="portal-card rounded-3xl p-6 space-y-4">
+                    <h3 class="text-sm font-bold text-slate-900">1. Change Home Logo</h3>
+                    <div class="flex items-center gap-4">
+                        <div class="logo-ring rounded-full w-20 h-20 flex-shrink-0 overflow-hidden">
+                            <img id="owner-logo-preview" src="" alt="Preview" class="w-full h-full object-cover rounded-full hidden">
+                            <div id="owner-logo-placeholder" class="w-full h-full bg-white rounded-full flex items-center justify-center text-emerald-600">
+                                <i class="fa-solid fa-circle-user text-3xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition inline-flex items-center gap-2 w-fit shadow-sm">
+                                <i class="fa-solid fa-upload"></i>
+                                <span>Upload Photo</span>
+                                <input type="file" id="owner-logo-input" accept="image/*" onchange="handleOwnerLogoChange(event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="resetHomeLogo()" class="text-xs text-slate-500 hover:text-rose-600 text-left transition">
+                                Remove Photo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Change Home Name -->
+                <div class="portal-card rounded-3xl p-6 space-y-4">
+                    <h3 class="text-sm font-bold text-slate-900">2. Change Home Name</h3>
+                    <div class="space-y-3">
+                        <input type="text" id="owner-name-input" placeholder="Enter Home Name"
+                            class="portal-input w-full rounded-xl px-4 py-2.5 text-sm">
+                        <button type="button" onclick="saveHomeName()"
+                            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-xs transition shadow-sm">
+                            Save Name
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Create / Manage Pages (+) -->
+            <div class="portal-card rounded-3xl p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 pb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">3. Pages Manager (+)</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Each page has a Top Title, Username, Password, 5 Named Photos & 15 Named Text Boxes</p>
+                    </div>
+                    <button type="button" onclick="openPageFormModal()"
+                        class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-3 rounded-2xl text-sm shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>New Page (+)</span>
+                    </button>
+                </div>
+
+                <!-- Search Pages -->
+                <div>
+                    <input type="text" id="owner-page-search" oninput="renderPagesList()" placeholder="Search by username, title, or text..."
+                        class="portal-input w-full rounded-xl px-4 py-2.5 text-sm">
+                </div>
+
+                <!-- Pages Grid -->
+                <div id="owner-pages-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- 4. Owner Password & JSON Backup / Restore -->
+            <div class="portal-card rounded-3xl p-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
+                <div class="space-y-2">
+                    <h3 class="text-sm font-bold text-slate-900">4. Change Owner Password</h3>
+                    <div class="flex gap-2">
+                        <input type="text" id="owner-new-pass-input" placeholder="New Owner Password"
+                            class="portal-input flex-grow rounded-xl px-4 py-2.5 text-sm">
+                        <button type="button" onclick="changeOwnerPassword()"
+                            class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2.5 rounded-xl text-xs transition">
+                            Update
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 justify-start md:justify-end">
+                    <button type="button" onclick="exportAllData()"
+                        class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download text-emerald-600"></i>
+                        <span>Export JSON</span>
+                    </button>
+                    <label class="cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-upload text-emerald-600"></i>
+                        <span>Import JSON</span>
+                        <input type="file" accept=".json,application/json" onchange="importAllData(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Subtle Bottom Footer with Small "Owner" Option -->
+    <footer id="minimal-footer" class="w-full py-4 text-center">
+        <button type="button" id="open-owner-btn" onclick="openOwnerAuthModal()"
+            class="text-xs text-slate-400 hover:text-emerald-700 tracking-wide transition px-3 py-1 rounded-full cursor-pointer">
+            Owner
+        </button>
+    </footer>
+
+    <!-- =========================================================
+         MODAL A: OWNER PASSWORD PROMPT
+    ========================================================== -->
+    <div id="modal-owner-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="portal-card rounded-3xl w-full max-w-xs p-6 fade-enter relative">
+            <button type="button" onclick="closeModal('modal-owner-login')" aria-label="Close"
+                class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-base font-bold text-slate-900 text-center mb-1">Owner Login</h3>
+            <p class="text-xs text-slate-500 text-center mb-4">Enter owner password to continue</p>
+
+            <form onsubmit="handleOwnerAuthSubmit(event)" class="space-y-3">
+                <input type="password" id="owner-auth-pass" required placeholder="Owner Password"
+                    class="portal-input w-full rounded-xl px-4 py-3 text-sm text-center">
+                <button type="submit"
+                    class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl text-sm transition">
+                    Unlock
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL B: CREATE / EDIT PAGE (+ BUTTON)
+    ========================================================== -->
+    <div id="modal-page-form" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+        <div class="portal-card rounded-3xl w-full max-w-2xl p-4 sm:p-6 fade-enter relative my-auto max-h-[92vh] flex flex-col overflow-hidden">
+            <button type="button" onclick="closeModal('modal-page-form')" aria-label="Close"
+                class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 id="page-modal-heading" class="text-base font-bold text-slate-900 mb-3">Create New Page</h3>
+
+            <form id="page-creator-form" onsubmit="handleSavePage(event)" class="flex-1 overflow-y-auto overflow-x-hidden pr-1 space-y-5">
+                <input type="hidden" id="form-page-id">
+
+                <!-- Top Page Title, Username & Password -->
+                <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-emerald-900 mb-1">Top Page Title / Heading</label>
+                        <input type="text" id="form-page-title" placeholder="e.g. Account Details / Information"
+                            class="portal-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-emerald-900 mb-1">Username *</label>
+                            <input type="text" id="form-username" required placeholder="e.g. client1"
+                                class="portal-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-emerald-900 mb-1">Password *</label>
+                            <input type="text" id="form-password" required placeholder="e.g. pass123"
+                                class="portal-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Photo Sections -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800">Photo Sections (5 Photos with Custom Titles)</h4>
+                    <div id="form-photos-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- 15 Text Boxes -->
+                <div class="space-y-3 pt-2 border-t border-emerald-100">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800">Text Boxes (15 Boxes with Custom Titles)</h4>
+                    <div id="form-boxes-container" class="space-y-3"></div>
+                </div>
+
+                <!-- Sticky Save Bar -->
+                <div class="sticky bottom-0 bg-white pt-3 pb-1 border-t border-emerald-100 flex gap-2">
+                    <button type="submit"
+                        class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-2xl text-sm transition shadow-md shadow-emerald-600/20">
+                        Save Page
+                    </button>
+                    <button type="button" onclick="closeModal('modal-page-for
