@@ -1,13 +1,10 @@
+```html
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>World bank of America</title>
-    <meta property="og:title" content="World bank of America">
-    <meta property="og:type" content="website">
-    <meta name="description" content="World bank of America">
-    <meta property="og:description" content="World bank of America">
+    <title>PORTAL</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Font: Inter -->
@@ -83,7 +80,7 @@
             </div>
 
             <!-- Saved Name Below Logo -->
-            <h1 id="home-brand-name" class="text-2xl font-bold text-slate-900 tracking-tight text-center mb-7 break-words">World bank of America</h1>
+            <h1 id="home-brand-name" class="text-2xl font-bold text-slate-900 tracking-tight text-center mb-7 break-words">PORTAL</h1>
 
             <!-- Clean Login Card -->
             <form id="user-login-form" onsubmit="handleUserLogin(event)" class="portal-card rounded-3xl p-6 w-full space-y-4">
@@ -102,7 +99,7 @@
                 </div>
 
                 <button type="submit"
-                    class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold py-3.5 rounded-2xl text-sm shadow-lg shadow-emerald-600/25 transition cursor-pointer">
+                    class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold py-3.5 rounded-2xl text-sm shadow-lg shadow-emerald-600/25 transition">
                     Login
                 </button>
             </form>
@@ -122,10 +119,10 @@
                                 <i class="fa-solid fa-circle-user text-sm"></i>
                             </div>
                         </div>
-                        <span id="client-top-name" class="font-bold text-sm text-slate-900 truncate">World bank of America</span>
+                        <span id="client-top-name" class="font-bold text-sm text-slate-900 truncate">PORTAL</span>
                     </div>
                     <button type="button" onclick="logoutClientPage()"
-                        class="bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 px-4 py-2 rounded-xl text-xs font-semibold transition shadow-sm flex-shrink-0 cursor-pointer">
+                        class="bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 px-4 py-2 rounded-xl text-xs font-semibold transition shadow-sm flex-shrink-0">
                         Logout
                     </button>
                 </div>
@@ -151,7 +148,7 @@
                     </div>
                 </div>
                 <button type="button" onclick="exitOwnerMode()"
-                    class="bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 px-4 py-2 rounded-xl text-xs font-semibold transition cursor-pointer">
+                    class="bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 px-4 py-2 rounded-xl text-xs font-semibold transition">
                     Exit Owner
                 </button>
             </div>
@@ -174,7 +171,7 @@
                                 <span>Upload Photo</span>
                                 <input type="file" id="owner-logo-input" accept="image/*" onchange="handleOwnerLogoChange(event)" class="hidden">
                             </label>
-                            <button type="button" onclick="resetHomeLogo()" class="text-xs text-slate-500 hover:text-rose-600 text-left transition cursor-pointer">
+                            <button type="button" onclick="resetHomeLogo()" class="text-xs text-slate-500 hover:text-rose-600 text-left transition">
                                 Remove Photo
                             </button>
                         </div>
@@ -188,7 +185,7 @@
                         <input type="text" id="owner-name-input" placeholder="Enter Home Name"
                             class="portal-input w-full rounded-xl px-4 py-2.5 text-sm">
                         <button type="button" onclick="saveHomeName()"
-                            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-xs transition shadow-sm cursor-pointer">
+                            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-xs transition shadow-sm">
                             Save Name
                         </button>
                     </div>
@@ -203,7 +200,7 @@
                         <p class="text-xs text-slate-500 mt-0.5">Each page has a Top Title, Username, Password, 5 Named Photos & 15 Named Text Boxes</p>
                     </div>
                     <button type="button" onclick="openPageFormModal()"
-                        class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-3 rounded-2xl text-sm shadow-lg shadow-emerald-600/20 transition flex items-center gap-2 cursor-pointer">
+                        class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-3 rounded-2xl text-sm shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
                         <i class="fa-solid fa-plus"></i>
                         <span>New Page (+)</span>
                     </button>
@@ -227,7 +224,7 @@
                         <input type="text" id="owner-new-pass-input" placeholder="New Owner Password"
                             class="portal-input flex-grow rounded-xl px-4 py-2.5 text-sm">
                         <button type="button" onclick="changeOwnerPassword()"
-                            class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2.5 rounded-xl text-xs transition cursor-pointer">
+                            class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2.5 rounded-xl text-xs transition">
                             Update
                         </button>
                     </div>
@@ -235,7 +232,7 @@
 
                 <div class="flex flex-wrap gap-2 justify-start md:justify-end">
                     <button type="button" onclick="exportAllData()"
-                        class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+                        class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
                         <i class="fa-solid fa-download text-emerald-600"></i>
                         <span>Export JSON</span>
                     </button>
@@ -251,9 +248,9 @@
     </main>
 
     <!-- Subtle Bottom Footer with Small "Owner" Option -->
-    <footer id="minimal-footer" class="w-full py-4 text-center relative z-30">
+    <footer id="minimal-footer" class="w-full py-4 text-center">
         <button type="button" id="open-owner-btn" onclick="openOwnerAuthModal()"
-            class="text-xs text-slate-500 hover:text-emerald-700 tracking-wide transition px-4 py-2 rounded-full cursor-pointer select-none">
+            class="text-xs text-slate-400 hover:text-emerald-700 tracking-wide transition px-3 py-1 rounded-full cursor-pointer">
             Owner
         </button>
     </footer>
@@ -264,7 +261,7 @@
     <div id="modal-owner-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
         <div class="portal-card rounded-3xl w-full max-w-xs p-6 fade-enter relative">
             <button type="button" onclick="closeModal('modal-owner-login')" aria-label="Close"
-                class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-xs cursor-pointer">
+                class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-xs">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
@@ -275,7 +272,7 @@
                 <input type="password" id="owner-auth-pass" required placeholder="Owner Password"
                     class="portal-input w-full rounded-xl px-4 py-3 text-sm text-center">
                 <button type="submit"
-                    class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl text-sm transition cursor-pointer">
+                    class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl text-sm transition">
                     Unlock
                 </button>
             </form>
@@ -288,7 +285,7 @@
     <div id="modal-page-form" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
         <div class="portal-card rounded-3xl w-full max-w-2xl p-4 sm:p-6 fade-enter relative my-auto max-h-[92vh] flex flex-col overflow-hidden">
             <button type="button" onclick="closeModal('modal-page-form')" aria-label="Close"
-                class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs cursor-pointer">
+                class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
@@ -333,4 +330,16 @@
                 <!-- Sticky Save Bar -->
                 <div class="sticky bottom-0 bg-white pt-3 pb-1 border-t border-emerald-100 flex gap-2">
                     <button type="submit"
-                        class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-2xl text-sm transiti
+                        class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-2xl text-sm transition shadow-md shadow-emerald-600/20">
+                        Save Page
+                    </button>
+                    <button type="button" onclick="closeModal('modal-page-form')"
+                        class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-5 py-3 rounded-2xl text-sm transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==============
