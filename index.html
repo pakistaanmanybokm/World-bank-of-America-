@@ -1,33 +1,1166 @@
-slate-100 sticky bottom-0 bg-white py-2">
-          <button type="button" onclick="resetAllDefaults()" class="px-3.5 py-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold cursor-pointer">
-            Reset Defaults
-          </button>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="closeOwnerModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-50 cursor-pointer">
-              Close
+```html
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTAL</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 42%, #f8fafc 100%);
+            color: #0f172a;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .portal-card {
+            background: #ffffff;
+            border: 1px solid #d1fae5;
+            box-shadow: 0 18px 40px -16px rgba(5, 150, 105, 0.16);
+        }
+        .portal-input {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .portal-input:focus {
+            background: #ffffff;
+            border-color: #059669;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+            outline: none;
+        }
+        .logo-ring {
+            background: linear-gradient(135deg, #059669, #34d399);
+            padding: 3px;
+            box-shadow: 0 12px 26px -8px rgba(5, 150, 105, 0.35);
+        }
+        .fade-enter {
+            animation: fadeEnter 0.22s ease-out forwards;
+        }
+        @keyframes fadeEnter {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #6ee7b7; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+    </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-emerald-600 selection:text-white">
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-sm pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow flex flex-col items-center justify-center px-4 py-8 w-full max-w-4xl mx-auto">
+
+        <!-- =========================================================
+             1. MINIMALIST HOME SCREEN (GREEN & WHITE)
+        ========================================================== -->
+        <section id="view-home" class="w-full max-w-sm fade-enter flex flex-col items-center">
+            <!-- Top Circular Logo Photo -->
+            <div class="logo-ring rounded-full w-28 h-28 sm:w-32 sm:h-32 mb-4 overflow-hidden">
+                <div class="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                    <img id="home-logo-img" src="" alt="Logo" class="w-full h-full object-cover hidden">
+                    <div id="home-logo-placeholder" class="text-emerald-600 flex items-center justify-center">
+                        <i class="fa-solid fa-circle-user text-5xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saved Name Below Logo -->
+            <h1 id="home-brand-name" class="text-2xl font-bold text-slate-900 tracking-tight text-center mb-7 break-words">PORTAL</h1>
+
+            <!-- Clean Login Card -->
+            <form id="user-login-form" onsubmit="handleUserLogin(event)" class="portal-card rounded-3xl p-6 w-full space-y-4">
+                <div>
+                    <input type="text" id="login-username" required autocomplete="off" placeholder="Username"
+                        class="portal-input w-full rounded-2xl px-4 py-3.5 text-sm">
+                </div>
+
+                <div class="relative">
+                    <input type="password" id="login-password" required placeholder="Password"
+                        class="portal-input w-full rounded-2xl px-4 py-3.5 pr-11 text-sm">
+                    <button type="button" onclick="toggleInputVisibility('login-password', this)" aria-label="Toggle password visibility"
+                        class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-emerald-600">
+                        <i class="fa-solid fa-eye text-xs"></i>
+                    </button>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold py-3.5 rounded-2xl text-sm shadow-lg shadow-emerald-600/25 transition">
+                    Login
+                </button>
+            </form>
+        </section>
+
+        <!-- =========================================================
+             2. VISITOR / CLIENT PAGE VIEW (STRICTLY READ-ONLY)
+        ========================================================== -->
+        <section id="view-client-page" class="hidden w-full max-w-xl fade-enter">
+            <div class="portal-card rounded-3xl overflow-hidden">
+                <!-- Header Bar -->
+                <div class="px-5 py-4 border-b border-emerald-100 flex items-center justify-between bg-emerald-50/70">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-full logo-ring overflow-hidden flex-shrink-0">
+                            <img id="client-top-logo" src="" alt="Logo" class="w-full h-full object-cover rounded-full hidden">
+                            <div id="client-top-placeholder" class="w-full h-full bg-white rounded-full flex items-center justify-center text-emerald-600">
+                                <i class="fa-solid fa-circle-user text-sm"></i>
+                            </div>
+                        </div>
+                        <span id="client-top-name" class="font-bold text-sm text-slate-900 truncate">PORTAL</span>
+                    </div>
+                    <button type="button" onclick="logoutClientPage()"
+                        class="bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 px-4 py-2 rounded-xl text-xs font-semibold transition shadow-sm flex-shrink-0">
+                        Logout
+                    </button>
+                </div>
+
+                <!-- Dynamic Visitor Content -->
+                <div id="client-dynamic-body" class="p-5 sm:p-6 space-y-5 bg-white"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. OWNER DASHBOARD (PROTECTED BY OWNER PASSWORD)
+        ========================================================== -->
+        <section id="view-owner-panel" class="hidden w-full fade-enter space-y-6">
+            <!-- Top Owner Bar -->
+            <div class="portal-card rounded-3xl p-5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Owner Panel</h2>
+                        <p id="storage-count-label" class="text-xs text-slate-500">0 Pages Created</p>
+                    </div>
+                </div>
+                <button type="button" onclick="exitOwnerMode()"
+                    class="bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 px-4 py-2 rounded-xl text-xs font-semibold transition">
+                    Exit Owner
+                </button>
+            </div>
+
+            <!-- 1. Change Home Logo & 2. Change Home Name -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- 1. Change Home Logo -->
+                <div class="portal-card rounded-3xl p-6 space-y-4">
+                    <h3 class="text-sm font-bold text-slate-900">1. Change Home Logo</h3>
+                    <div class="flex items-center gap-4">
+                        <div class="logo-ring rounded-full w-20 h-20 flex-shrink-0 overflow-hidden">
+                            <img id="owner-logo-preview" src="" alt="Preview" class="w-full h-full object-cover rounded-full hidden">
+                            <div id="owner-logo-placeholder" class="w-full h-full bg-white rounded-full flex items-center justify-center text-emerald-600">
+                                <i class="fa-solid fa-circle-user text-3xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="cursor-pointer bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition inline-flex items-center gap-2 w-fit shadow-sm">
+                                <i class="fa-solid fa-upload"></i>
+                                <span>Upload Photo</span>
+                                <input type="file" id="owner-logo-input" accept="image/*" onchange="handleOwnerLogoChange(event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="resetHomeLogo()" class="text-xs text-slate-500 hover:text-rose-600 text-left transition">
+                                Remove Photo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Change Home Name -->
+                <div class="portal-card rounded-3xl p-6 space-y-4">
+                    <h3 class="text-sm font-bold text-slate-900">2. Change Home Name</h3>
+                    <div class="space-y-3">
+                        <input type="text" id="owner-name-input" placeholder="Enter Home Name"
+                            class="portal-input w-full rounded-xl px-4 py-2.5 text-sm">
+                        <button type="button" onclick="saveHomeName()"
+                            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-xs transition shadow-sm">
+                            Save Name
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Create / Manage Pages (+) -->
+            <div class="portal-card rounded-3xl p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 pb-4">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">3. Pages Manager (+)</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Each page has a Top Title, Username, Password, 5 Named Photos & 15 Named Text Boxes</p>
+                    </div>
+                    <button type="button" onclick="openPageFormModal()"
+                        class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-3 rounded-2xl text-sm shadow-lg shadow-emerald-600/20 transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>New Page (+)</span>
+                    </button>
+                </div>
+
+                <!-- Search Pages -->
+                <div>
+                    <input type="text" id="owner-page-search" oninput="renderPagesList()" placeholder="Search by username, title, or text..."
+                        class="portal-input w-full rounded-xl px-4 py-2.5 text-sm">
+                </div>
+
+                <!-- Pages Grid -->
+                <div id="owner-pages-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <!-- 4. Owner Password & JSON Backup / Restore -->
+            <div class="portal-card rounded-3xl p-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-end">
+                <div class="space-y-2">
+                    <h3 class="text-sm font-bold text-slate-900">4. Change Owner Password</h3>
+                    <div class="flex gap-2">
+                        <input type="text" id="owner-new-pass-input" placeholder="New Owner Password"
+                            class="portal-input flex-grow rounded-xl px-4 py-2.5 text-sm">
+                        <button type="button" onclick="changeOwnerPassword()"
+                            class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2.5 rounded-xl text-xs transition">
+                            Update
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 justify-start md:justify-end">
+                    <button type="button" onclick="exportAllData()"
+                        class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-download text-emerald-600"></i>
+                        <span>Export JSON</span>
+                    </button>
+                    <label class="cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-upload text-emerald-600"></i>
+                        <span>Import JSON</span>
+                        <input type="file" accept=".json,application/json" onchange="importAllData(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Subtle Bottom Footer with Small "Owner" Option -->
+    <footer id="minimal-footer" class="w-full py-4 text-center">
+        <button type="button" id="open-owner-btn" onclick="openOwnerAuthModal()"
+            class="text-xs text-slate-400 hover:text-emerald-700 tracking-wide transition px-3 py-1 rounded-full cursor-pointer">
+            Owner
+        </button>
+    </footer>
+
+    <!-- =========================================================
+         MODAL A: OWNER PASSWORD PROMPT
+    ========================================================== -->
+    <div id="modal-owner-login" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="portal-card rounded-3xl w-full max-w-xs p-6 fade-enter relative">
+            <button type="button" onclick="closeModal('modal-owner-login')" aria-label="Close"
+                class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-xmark"></i>
             </button>
-            <button type="button" onclick="saveOwnerChanges()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">
-              Save Changes
-            </button>
-          </div>
+
+            <h3 class="text-base font-bold text-slate-900 text-center mb-1">Owner Login</h3>
+            <p class="text-xs text-slate-500 text-center mb-4">Enter owner password to continue</p>
+
+            <form onsubmit="handleOwnerAuthSubmit(event)" class="space-y-3">
+                <input type="password" id="owner-auth-pass" required placeholder="Owner Password"
+                    class="portal-input w-full rounded-xl px-4 py-3 text-sm text-center">
+                <button type="submit"
+                    class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl text-sm transition">
+                    Unlock
+                </button>
+            </form>
         </div>
-      </div>
-
     </div>
-  </div>
 
-  <script>
-    const OWNER_PASS = 'admin123';
-    const STORAGE_KEY = 'boa_portal_data_v1';
+    <!-- =========================================================
+         MODAL B: CREATE / EDIT PAGE (+ BUTTON)
+    ========================================================== -->
+    <div id="modal-page-form" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+        <div class="portal-card rounded-3xl w-full max-w-2xl p-4 sm:p-6 fade-enter relative my-auto max-h-[92vh] flex flex-col overflow-hidden">
+            <button type="button" onclick="closeModal('modal-page-form')" aria-label="Close"
+                class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
 
-    const DEFAULT_DATA = {
-      photos: {
-        photo_1: 'https://via.placeholder.com/160x160/10b981/ffffff?text=Photo+1',
-        photo_2: 'https://via.placeholder.com/400x240/ecfdf5/065f46?text=Photo+2',
-        photo_3: 'https://via.placeholder.com/400x240/ecfdf5/065f46?text=Photo+3',
-        photo_4: 'https://via.placeholder.com/400x240/ecfdf5/065f46?text=Photo+4',
-        photo_5: 'https://via.placeholder.com/400x200/ecfdf5/065f46?text=Photo+5'
-      },
-      texts: {
-        txt_1: 'Bank of America corporation',
-        txt_2: 'Bank 
+            <h3 id="page-modal-heading" class="text-base font-bold text-slate-900 mb-3">Create New Page</h3>
+
+            <form id="page-creator-form" onsubmit="handleSavePage(event)" class="flex-1 overflow-y-auto overflow-x-hidden pr-1 space-y-5">
+                <input type="hidden" id="form-page-id">
+
+                <!-- Top Page Title, Username & Password -->
+                <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-emerald-900 mb-1">Top Page Title / Heading</label>
+                        <input type="text" id="form-page-title" placeholder="e.g. Account Details / Information"
+                            class="portal-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-emerald-900 mb-1">Username *</label>
+                            <input type="text" id="form-username" required placeholder="e.g. client1"
+                                class="portal-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-emerald-900 mb-1">Password *</label>
+                            <input type="text" id="form-password" required placeholder="e.g. pass123"
+                                class="portal-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Photo Sections -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800">Photo Sections (5 Photos with Custom Titles)</h4>
+                    <div id="form-photos-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- 15 Text Boxes -->
+                <div class="space-y-3 pt-2 border-t border-emerald-100">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-800">Text Boxes (15 Boxes with Custom Titles)</h4>
+                    <div id="form-boxes-container" class="space-y-3"></div>
+                </div>
+
+                <!-- Sticky Save Bar -->
+                <div class="sticky bottom-0 bg-white pt-3 pb-1 border-t border-emerald-100 flex gap-2">
+                    <button type="submit"
+                        class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-2xl text-sm transition shadow-md shadow-emerald-600/20">
+                        Save Page
+                    </button>
+                    <button type="button" onclick="closeModal('modal-page-form')"
+                        class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-5 py-3 rounded-2xl text-sm transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT APPLICATION LOGIC
+    ========================================================== -->
+    <script>
+        const SETTINGS_KEY = 'gw_portal_settings_v4';
+        const FALLBACK_PAGES_KEY = 'gw_portal_pages_fallback_v4';
+        const DB_NAME = 'GWPortalDatabase_v4';
+        const DB_VERSION = 1;
+        const STORE_NAME = 'portal_store';
+        const META_KEY = '__gw_portal_settings__';
+        const PHOTO_COUNT = 5;
+        const BOX_COUNT = 15;
+
+        const defaultSettings = {
+            brandName: 'PORTAL',
+            logoBase64: '',
+            ownerPassword: 'admin123'
+        };
+
+        let settings = loadSettingsFromLocal();
+        let allPages = [];
+        let dbInstance = null;
+        let isOwnerAuthenticated = false;
+        let tempPhotos = Array(PHOTO_COUNT).fill('');
+
+        // Request persistent browser storage when available
+        if (navigator.storage && navigator.storage.persist) {
+            navigator.storage.persist().catch(() => {});
+        }
+
+        // =========================================================
+        // SETTINGS & STORAGE ENGINE (LOCALSTORAGE + INDEXEDDB)
+        // =========================================================
+        function loadSettingsFromLocal() {
+            try {
+                const raw = localStorage.getItem(SETTINGS_KEY);
+                if (raw) {
+                    return { ...defaultSettings, ...JSON.parse(raw) };
+                }
+            } catch (err) {
+                console.error('Failed to read local settings:', err);
+            }
+            return { ...defaultSettings };
+        }
+
+        function persistSettings() {
+            try {
+                localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+            } catch (err) {
+                console.warn('localStorage quota reached, relying on IndexedDB:', err);
+            }
+
+            if (dbInstance) {
+                try {
+                    const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
+                    tx.objectStore(STORE_NAME).put({
+                        id: META_KEY,
+                        ...settings
+                    });
+                } catch (err) {
+                    console.error('IndexedDB settings save error:', err);
+                }
+            }
+        }
+
+        function initDatabase() {
+            return new Promise((resolve) => {
+                if (!window.indexedDB) {
+                    try {
+                        allPages = JSON.parse(localStorage.getItem(FALLBACK_PAGES_KEY) || '[]');
+                    } catch (e) {
+                        allPages = [];
+                    }
+                    resolve();
+                    return;
+                }
+
+                const req = indexedDB.open(DB_NAME, DB_VERSION);
+
+                req.onupgradeneeded = (event) => {
+                    const db = event.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+                    }
+                };
+
+                req.onsuccess = (event) => {
+                    dbInstance = event.target.result;
+                    syncStoreFromDB().then(resolve);
+                };
+
+                req.onerror = () => {
+                    try {
+                        allPages = JSON.parse(localStorage.getItem(FALLBACK_PAGES_KEY) || '[]');
+                    } catch (e) {
+                        allPages = [];
+                    }
+                    resolve();
+                };
+            });
+        }
+
+        function syncStoreFromDB() {
+            return new Promise((resolve) => {
+                if (!dbInstance) {
+                    resolve();
+                    return;
+                }
+                const tx = dbInstance.transaction(STORE_NAME, 'readonly');
+                const store = tx.objectStore(STORE_NAME);
+                const getAllReq = store.getAll();
+
+                getAllReq.onsuccess = () => {
+                    const records = getAllReq.result || [];
+                    const meta = records.find(r => r.id === META_KEY);
+
+                    if (meta) {
+                        const hasLocal = Boolean(localStorage.getItem(SETTINGS_KEY));
+                        if (!hasLocal) {
+                            settings = {
+                                brandName: meta.brandName || defaultSettings.brandName,
+                                logoBase64: meta.logoBase64 || '',
+                                ownerPassword: meta.ownerPassword || defaultSettings.ownerPassword
+                            };
+                            try {
+                                localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+                            } catch (e) {}
+                            applyBranding();
+                        } else if (!settings.logoBase64 && meta.logoBase64) {
+                            settings.logoBase64 = meta.logoBase64;
+                            applyBranding();
+                        }
+                    } else {
+                        persistSettings();
+                    }
+
+                    allPages = records
+                        .filter(r => r.id !== META_KEY)
+                        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                    resolve();
+                };
+
+                getAllReq.onerror = () => resolve();
+            });
+        }
+
+        function savePageRecord(pageObj) {
+            return new Promise((resolve, reject) => {
+                if (!dbInstance) {
+                    const idx = allPages.findIndex(p => p.id === pageObj.id);
+                    if (idx >= 0) allPages[idx] = pageObj;
+                    else allPages.unshift(pageObj);
+                    try {
+                        localStorage.setItem(FALLBACK_PAGES_KEY, JSON.stringify(allPages));
+                    } catch (e) {}
+                    resolve();
+                    return;
+                }
+
+                const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+                const putReq = store.put(pageObj);
+
+                putReq.onsuccess = () => syncStoreFromDB().then(resolve);
+                putReq.onerror = (err) => reject(err);
+            });
+        }
+
+        function removePageRecord(pageId) {
+            return new Promise((resolve) => {
+                if (!dbInstance) {
+                    allPages = allPages.filter(p => p.id !== pageId);
+                    try {
+                        localStorage.setItem(FALLBACK_PAGES_KEY, JSON.stringify(allPages));
+                    } catch (e) {}
+                    resolve();
+                    return;
+                }
+
+                const tx = dbInstance.transaction(STORE_NAME, 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+                const delReq = store.delete(pageId);
+
+                delReq.onsuccess = () => syncStoreFromDB().then(resolve);
+                delReq.onerror = () => resolve();
+            });
+        }
+
+        // =========================================================
+        // INITIALIZATION & BRANDING
+        // =========================================================
+        window.addEventListener('DOMContentLoaded', async () => {
+            buildPageFormFields();
+            applyBranding();
+            await initDatabase();
+
+            const params = new URLSearchParams(window.location.search);
+            const prefillUser = params.get('u');
+            if (prefillUser) {
+                document.getElementById('login-username').value = prefillUser;
+            }
+        });
+
+        function buildPageFormFields() {
+            // 5 Named Photo Sections
+            const photosEl = document.getElementById('form-photos-container');
+            let photoMarkup = '';
+            for (let i = 1; i <= PHOTO_COUNT; i++) {
+                photoMarkup += `
+                    <div class="bg-slate-50 border border-emerald-200/80 rounded-2xl p-3 space-y-2 ${i === 5 ? 'sm:col-span-2' : ''}">
+                        <div class="flex items-center justify-between gap-2">
+                            <input type="text" id="form-photo-title-${i}" value="Photo ${i}" placeholder="Photo ${i} Title"
+                                class="portal-input flex-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-emerald-900">
+                            <button type="button" onclick="clearFormPhoto(${i})" class="text-[11px] text-rose-600 hover:underline font-medium px-1">
+                                Clear
+                            </button>
+                        </div>
+                        <div class="w-full h-28 rounded-xl bg-white border border-dashed border-emerald-300 flex items-center justify-center overflow-hidden">
+                            <img id="form-img-preview-${i}" src="" alt="Photo ${i}" class="w-full h-full object-contain hidden">
+                            <span id="form-img-empty-${i}" class="text-xs text-slate-400">No Photo Selected</span>
+                        </div>
+                        <label class="cursor-pointer w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium py-2 rounded-xl flex items-center justify-center gap-1.5 transition">
+                            <i class="fa-solid fa-image"></i>
+                            <span>Choose Photo ${i}</span>
+                            <input type="file" id="form-photo-input-${i}" accept="image/*" onchange="handleFormPhotoUpload(event, ${i})" class="hidden">
+                        </label>
+                    </div>
+                `;
+            }
+            photosEl.innerHTML = photoMarkup;
+
+            // 15 Named Text Boxes
+            const boxesEl = document.getElementById('form-boxes-container');
+            let boxMarkup = '';
+            for (let i = 1; i <= BOX_COUNT; i++) {
+                boxMarkup += `
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2 min-w-0">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md flex-shrink-0">#${i}</span>
+                            <input type="text" id="form-box-title-${i}" value="Box ${i}" placeholder="Box ${i} Title"
+                                class="portal-input flex-1 min-w-0 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-800">
+                        </div>
+                        <textarea id="form-box-text-${i}" rows="2" placeholder="Text for Box ${i}..."
+                            class="portal-input w-full rounded-xl px-3 py-2 text-sm"></textarea>
+                    </div>
+                `;
+            }
+            boxesEl.innerHTML = boxMarkup;
+        }
+
+        function applyBranding() {
+            const name = settings.brandName || 'PORTAL';
+            document.title = name;
+            document.getElementById('home-brand-name').textContent = name;
+            document.getElementById('client-top-name').textContent = name;
+            document.getElementById('owner-name-input').value = name;
+
+            const hasLogo = Boolean(settings.logoBase64);
+            const slots = [
+                { img: 'home-logo-img', ph: 'home-logo-placeholder' },
+                { img: 'client-top-logo', ph: 'client-top-placeholder' },
+                { img: 'owner-logo-preview', ph: 'owner-logo-placeholder' }
+            ];
+
+            slots.forEach(({ img, ph }) => {
+                const imgEl = document.getElementById(img);
+                const phEl = document.getElementById(ph);
+                if (hasLogo) {
+                    imgEl.src = settings.logoBase64;
+                    imgEl.classList.remove('hidden');
+                    phEl.classList.add('hidden');
+                } else {
+                    imgEl.src = '';
+                    imgEl.classList.add('hidden');
+                    phEl.classList.remove('hidden');
+                }
+            });
+        }
+
+        function switchView(viewId) {
+            ['view-home', 'view-client-page', 'view-owner-panel'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(viewId).classList.remove('hidden');
+
+            const footer = document.getElementById('minimal-footer');
+            if (viewId === 'view-home') {
+                footer.classList.remove('hidden');
+            } else {
+                footer.classList.add('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================
+        // VISITOR LOGIN & READ-ONLY PAGE VIEW
+        // =========================================================
+        function handleUserLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-username').value.trim();
+            const p = document.getElementById('login-password').value.trim();
+
+            const matched = allPages.find(
+                pg => pg.username.toLowerCase() === u.toLowerCase() && pg.password === p
+            );
+
+            if (!matched) {
+                showToast('Invalid Username or Password', 'error');
+                return;
+            }
+
+            renderVisitorPage(matched);
+            switchView('view-client-page');
+        }
+
+        function renderVisitorPage(page) {
+            const body = document.getElementById('client-dynamic-body');
+            let html = '';
+
+            if (page.pageTitle && page.pageTitle.trim()) {
+                html += `
+                    <div class="bg-emerald-600 text-white rounded-2xl px-5 py-4 text-center shadow-sm">
+                        <h2 class="text-lg font-bold tracking-tight break-words">${escapeHtml(page.pageTitle.trim())}</h2>
+                    </div>
+                `;
+            }
+
+            const photos = Array.isArray(page.photos) ? page.photos.filter(item => item && item.src) : [];
+            if (photos.length > 0) {
+                html += `<div class="space-y-4">`;
+                photos.forEach((photo, idx) => {
+                    const title = (photo.title && photo.title.trim()) ? photo.title.trim() : `Photo ${idx + 1}`;
+                    html += `
+                        <div class="rounded-2xl overflow-hidden border border-emerald-200 bg-white shadow-sm">
+                            <div class="px-4 py-2.5 bg-emerald-600 text-white text-xs font-bold tracking-wide">
+                                ${escapeHtml(title)}
+                            </div>
+                            <div class="p-2 bg-emerald-50/30 flex items-center justify-center">
+                                <img src="${photo.src}" alt="${escapeHtml(title)}" class="w-full max-h-80 object-contain rounded-xl">
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            const boxes = Array.isArray(page.boxes) ? page.boxes.filter(b => b && b.text && b.text.trim()) : [];
+            if (boxes.length > 0) {
+                html += `<div class="space-y-3">`;
+                boxes.forEach((box, idx) => {
+                    const title = (box.title && box.title.trim()) ? box.title.trim() : `Box ${idx + 1}`;
+                    html += `
+                        <div class="bg-white border border-emerald-200 rounded-2xl overflow-hidden shadow-sm">
+                            <div class="px-4 py-2 bg-emerald-50 border-b border-emerald-100 text-xs font-bold text-emerald-800">
+                                ${escapeHtml(title)}
+                            </div>
+                            <div class="p-4">
+                                <p class="text-sm font-medium text-slate-800 whitespace-pre-line break-words leading-relaxed">${escapeHtml(box.text)}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            if (!html) {
+                html = `<p class="text-center text-sm text-slate-400 py-8">No content available on this page.</p>`;
+            }
+
+            body.innerHTML = html;
+        }
+
+        function logoutClientPage() {
+            document.getElementById('login-password').value = '';
+            switchView('view-home');
+        }
+
+        // =========================================================
+        // OWNER AUTHENTICATION & PANEL ACTIONS
+        // =========================================================
+        function openOwnerAuthModal() {
+            const passInput = document.getElementById('owner-auth-pass');
+            passInput.value = '';
+            openModal('modal-owner-login');
+            setTimeout(() => passInput.focus(), 60);
+        }
+
+        function handleOwnerAuthSubmit(e) {
+            e.preventDefault();
+            const entered = document.getElementById('owner-auth-pass').value;
+            if (entered === settings.ownerPassword) {
+                isOwnerAuthenticated = true;
+                closeModal('modal-owner-login');
+                applyBranding();
+                renderPagesList();
+                switchView('view-owner-panel');
+                showToast('Owner Panel Unlocked', 'success');
+            } else {
+                showToast('Incorrect Owner Password', 'error');
+            }
+        }
+
+        function exitOwnerMode() {
+            isOwnerAuthenticated = false;
+            switchView('view-home');
+        }
+
+        function handleOwnerLogoChange(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            compressImage(file, 450, 450, (base64) => {
+                settings.logoBase64 = base64;
+                persistSettings();
+                applyBranding();
+                showToast('Home Logo Saved Permanently', 'success');
+            });
+            event.target.value = '';
+        }
+
+        function resetHomeLogo() {
+            settings.logoBase64 = '';
+            persistSettings();
+            applyBranding();
+            showToast('Home Logo Removed', 'info');
+        }
+
+        function saveHomeName() {
+            const newName = document.getElementById('owner-name-input').value.trim();
+            if (!newName) {
+                showToast('Please enter a name', 'error');
+                return;
+            }
+            settings.brandName = newName;
+            persistSettings();
+            applyBranding();
+            showToast('Home Name Saved Permanently', 'success');
+        }
+
+        function changeOwnerPassword() {
+            const nextPass = document.getElementById('owner-new-pass-input').value.trim();
+            if (!nextPass) {
+                showToast('Enter a new owner password', 'error');
+                return;
+            }
+            settings.ownerPassword = nextPass;
+            persistSettings();
+            document.getElementById('owner-new-pass-input').value = '';
+            showToast('Owner Password Updated', 'success');
+        }
+
+        // =========================================================
+        // PAGE BUILDER (+ BUTTON) & LIST MANAGEMENT
+        // =========================================================
+        function openPageFormModal(pageId = null) {
+            if (!isOwnerAuthenticated) return;
+
+            document.getElementById('page-creator-form').reset();
+            tempPhotos = Array(PHOTO_COUNT).fill('');
+
+            for (let i = 1; i <= PHOTO_COUNT; i++) {
+                document.getElementById(`form-photo-title-${i}`).value = `Photo ${i}`;
+                setFormPhotoPreview(i, '');
+            }
+
+            for (let i = 1; i <= BOX_COUNT; i++) {
+                document.getElementById(`form-box-title-${i}`).value = `Box ${i}`;
+                document.getElementById(`form-box-text-${i}`).value = '';
+            }
+
+            if (pageId) {
+                const page = allPages.find(p => p.id === pageId);
+                if (!page) return;
+
+                document.getElementById('page-modal-heading').textContent = 'Edit Page';
+                document.getElementById('form-page-id').value = page.id;
+                document.getElementById('form-page-title').value = page.pageTitle || '';
+                document.getElementById('form-username').value = page.username || '';
+                document.getElementById('form-password').value = page.password || '';
+
+                for (let i = 1; i <= PHOTO_COUNT; i++) {
+                    const pItem = Array.isArray(page.photos) ? page.photos[i - 1] : null;
+                    document.getElementById(`form-photo-title-${i}`).value = (pItem && pItem.title) ? pItem.title : `Photo ${i}`;
+                    tempPhotos[i - 1] = (pItem && pItem.src) ? pItem.src : '';
+                    setFormPhotoPreview(i, tempPhotos[i - 1]);
+                }
+
+                for (let i = 1; i <= BOX_COUNT; i++) {
+                    const bItem = Array.isArray(page.boxes) ? page.boxes[i - 1] : null;
+                    document.getElementById(`form-box-title-${i}`).value = (bItem && bItem.title) ? bItem.title : `Box ${i}`;
+                    document.getElementById(`form-box-text-${i}`).value = (bItem && bItem.text) ? bItem.text : '';
+                }
+            } else {
+                document.getElementById('page-modal-heading').textContent = 'Create New Page';
+                document.getElementById('form-page-id').value = '';
+            }
+
+            openModal('modal-page-form');
+        }
+
+        function handleFormPhotoUpload(event, index) {
+            const file = event.target.files[0];
+            if (!file) return;
+            compressImage(file, 800, 800, (base64) => {
+                tempPhotos[index - 1] = base64;
+                setFormPhotoPreview(index, base64);
+            });
+            event.target.value = '';
+        }
+
+        function clearFormPhoto(index) {
+            tempPhotos[index - 1] = '';
+            setFormPhotoPreview(index, '');
+        }
+
+        function setFormPhotoPreview(index, src) {
+            const img = document.getElementById(`form-img-preview-${index}`);
+            const empty = document.getElementById(`form-img-empty-${index}`);
+            if (src) {
+                img.src = src;
+                img.classList.remove('hidden');
+                empty.classList.add('hidden');
+            } else {
+                img.src = '';
+                img.classList.add('hidden');
+                empty.classList.remove('hidden');
+            }
+        }
+
+        async function handleSavePage(e) {
+            e.preventDefault();
+            if (!isOwnerAuthenticated) return;
+
+            const editId = document.getElementById('form-page-id').value;
+            const pageTitle = document.getElementById('form-page-title').value.trim();
+            const username = document.getElementById('form-username').value.trim();
+            const password = document.getElementById('form-password').value.trim();
+
+            if (!username || !password) {
+                showToast('Username and Password are required', 'error');
+                return;
+            }
+
+            const duplicate = allPages.find(
+                p => p.username.toLowerCase() === username.toLowerCase() && p.id !== editId
+            );
+            if (duplicate) {
+                showToast(`Username "${username}" is already in use`, 'error');
+                return;
+            }
+
+            const photos = [];
+            for (let i = 1; i <= PHOTO_COUNT; i++) {
+                photos.push({
+                    title: document.getElementById(`form-photo-title-${i}`).value.trim() || `Photo ${i}`,
+                    src: tempPhotos[i - 1] || ''
+                });
+            }
+
+            const boxes = [];
+            for (let i = 1; i <= BOX_COUNT; i++) {
+                boxes.push({
+                    title: document.getElementById(`form-box-title-${i}`).value.trim() || `Box ${i}`,
+                    text: document.getElementById(`form-box-text-${i}`).value.trim()
+                });
+            }
+
+            const existing = editId ? allPages.find(p => p.id === editId) : null;
+            const record = {
+                id: editId || ('page_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+                pageTitle,
+                username,
+                password,
+                photos,
+                boxes,
+                createdAt: existing ? existing.createdAt : Date.now()
+            };
+
+            await savePageRecord(record);
+            renderPagesList();
+            closeModal('modal-page-form');
+            showToast(editId ? 'Page Updated' : 'Page Saved', 'success');
+        }
+
+        async function handleDeletePage(pageId) {
+            if (!isOwnerAuthenticated) return;
+            await removePageRecord(pageId);
+            renderPagesList();
+            showToast('Page Deleted', 'info');
+        }
+
+        function copyPageCredentials(username, password) {
+            const shareUrl = `${window.location.href.split('?')[0]}?u=${encodeURIComponent(username)}`;
+            const payload = `Link: ${shareUrl}\nUsername: ${username}\nPassword: ${password}`;
+
+            const ta = document.createElement('textarea');
+            ta.value = payload;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Copied login info for "${username}"`, 'success');
+            } catch (err) {
+                showToast('Could not copy automatically', 'error');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function renderPagesList() {
+            const listEl = document.getElementById('owner-pages-list');
+            const countEl = document.getElementById('storage-count-label');
+            const query = (document.getElementById('owner-page-search').value || '').toLowerCase().trim();
+
+            countEl.textContent = `${allPages.length} ${allPages.length === 1 ? 'Page' : 'Pages'} Created`;
+
+            const filtered = allPages.filter(p => {
+                if ((p.username || '').toLowerCase().includes(query)) return true;
+                if ((p.pageTitle || '').toLowerCase().includes(query)) return true;
+                if (Array.isArray(p.boxes)) {
+                    return p.boxes.some(b =>
+                        (b.title || '').toLowerCase().includes(query) ||
+                        (b.text || '').toLowerCase().includes(query)
+                    );
+                }
+                return false;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="col-span-full text-center py-8 border border-dashed border-emerald-200 rounded-2xl text-xs text-slate-400">
+                        No pages found. Click "New Page (+)" to create one.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map((page, idx) => {
+                const photoTotal = Array.isArray(page.photos) ? page.photos.filter(x => x && x.src).length : 0;
+                const boxTotal = Array.isArray(page.boxes) ? page.boxes.filter(x => x && x.text && x.text.trim()).length : 0;
+
+                return `
+                    <div class="bg-emerald-50/40 border border-emerald-200 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-bold text-emerald-700">#${idx + 1}</span>
+                                <span class="text-[11px] text-slate-500">${photoTotal} Photos • ${boxTotal} Boxes</span>
+                            </div>
+
+                            ${page.pageTitle ? `<div class="text-xs font-bold text-emerald-950 bg-emerald-100/80 px-2.5 py-1.5 rounded-lg truncate">${escapeHtml(page.pageTitle)}</div>` : ''}
+
+                            <div class="bg-white rounded-xl p-2.5 text-xs space-y-1 border border-emerald-100">
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-slate-500">Username:</span>
+                                    <span class="text-emerald-700 font-bold truncate">${escapeHtml(page.username)}</span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-slate-500">Password:</span>
+                                    <span class="text-slate-800 font-semibold truncate">${escapeHtml(page.password)}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-emerald-100">
+                            <button type="button" onclick="copyPageCredentials('${escapeJs(page.username)}', '${escapeJs(page.password)}')" title="Copy Username & Password"
+                                class="bg-white hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 py-2 rounded-xl text-xs transition">
+                                <i class="fa-solid fa-copy"></i>
+                            </button>
+                            <button type="button" onclick="openPageFormModal('${page.id}')" title="Edit Page"
+                                class="bg-white hover:bg-amber-500 text-amber-600 hover:text-white border border-emerald-200 py-2 rounded-xl text-xs transition">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button type="button" onclick="handleDeletePage('${page.id}')" title="Delete Page"
+                                class="bg-white hover:bg-rose-600 text-rose-600 hover:text-white border border-emerald-200 py-2 rounded-xl text-xs transition">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =========================================================
+        // EXPORT & IMPORT JSON BACKUP
+        // =========================================================
+        function exportAllData() {
+            const data = {
+                version: 4,
+                exportedAt: new Date().toISOString(),
+                settings,
+                pages: allPages
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `portal-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Backup JSON Exported', 'success');
+        }
+
+        function importAllData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed.settings) {
+                        settings = { ...defaultSettings, ...parsed.settings };
+                        persistSettings();
+                        applyBranding();
+                    }
+                    if (Array.isArray(parsed.pages)) {
+                        for (const pg of parsed.pages) {
+                            if (pg && pg.id && pg.username && pg.password) {
+                                await savePageRecord(pg);
+                            }
+                        }
+                        renderPagesList();
+                    }
+                    showToast('Backup JSON Imported', 'success');
+                } catch (err) {
+                    showToast('Invalid JSON Backup File', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // =========================================================
+        // HELPERS
+        // =========================================================
+        function compressImage(file, maxW, maxH, done) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxW || h > maxH) {
+                        const scale = Math.min(maxW / w, maxH / h);
+                        w = Math.max(1, Math.round(w * scale));
+                        h = Math.max(1, Math.round(h * scale));
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    done(canvas.toDataURL('image/jpeg', 0.82));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function toggleInputVisibility(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function escapeJs(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '\\"');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const palette = {
+                success: 'bg-emerald-600 text-white border-emerald-500',
+                error: 'bg-rose-600 text-white border-rose-500',
+                info: 'bg-slate-800 text-white border-emerald-500'
+            };
+            const toast = document.createElement('div');
+            toast.className = `${palette[type] || palette.info} border px-4 py-2.5 rounded-2xl shadow-xl text-xs font-medium text-center fade-enter`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
+```
